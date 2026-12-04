@@ -1,5 +1,8 @@
 package org.example.inheritance.factory;
 
+import lombok.RequiredArgsConstructor;
+import org.example.dictionary.model.DictionaryValue;
+import org.example.dictionary.repository.DictionaryValueRepository;
 import org.example.inheritance.dto.command.CreatePersonCommand;
 import org.example.inheritance.dto.response.StudentResponse;
 import org.example.inheritance.model.PersonParameter;
@@ -13,7 +16,10 @@ import java.util.Set;
 import java.util.stream.Collectors;
 
 @Component("studentFactory")
+@RequiredArgsConstructor
 public class StudentFactory implements PersonFactory<Student, StudentResponse> {
+
+    private final DictionaryValueRepository dictionaryValueRepository;
 //    @Override
 //    public Person create(CreatePersonCommand command) {
 //        Student student = new Student();
@@ -38,11 +44,14 @@ public class StudentFactory implements PersonFactory<Student, StudentResponse> {
 
     @Override
     public Student createPersonInternal(Map<String, String> parameters) {
+        DictionaryValue cuntryValue = dictionaryValueRepository.findByDictionaryNameAndValue("COUNTRIES", parameters.get("country"))
+                .orElseThrow(()-> new IllegalStateException("Missing dictionary value in COUNTRIES"));
         Student student = new Student();
         student.setScholarship(Integer.parseInt(parameters.get("scholarship")));
         student.setAge(Integer.parseInt(parameters.get("age")));
         student.setName(parameters.get("name"));
         student.setGroup(parameters.get("group"));
+        student.setCountry(cuntryValue);
         return student;
     }
 
@@ -51,6 +60,7 @@ public class StudentFactory implements PersonFactory<Student, StudentResponse> {
         return new StudentResponse(student.getId(),
                 student.getName(),
                 student.getAge(),
+                student.getCountry().getValue(),
                 student.getGroup(),
                 student.getScholarship());
     }

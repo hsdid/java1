@@ -1,6 +1,5 @@
 package org.example.inheritance.service;
 
-import jakarta.annotation.PostConstruct;
 import lombok.AllArgsConstructor;
 import org.example.inheritance.dto.command.CreatePersonCommand;
 import org.example.inheritance.dto.response.PersonResponse;

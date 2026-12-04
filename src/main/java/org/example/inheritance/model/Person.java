@@ -4,6 +4,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.dictionary.model.DictionaryValue;
 
 import java.time.LocalDate;
 
@@ -24,12 +25,16 @@ public abstract class Person {
     @Enumerated(EnumType.STRING)
     @Column(length = 10)
     private Gender gender;
-
     private LocalDate birthDate;
+    @ManyToOne
+    @JoinColumn(name = "country_id")
+    private DictionaryValue country;
 
-    public Person(String name, int age) {
-        this.name = name;
+    public Person(int age, String name, Gender gender, LocalDate birthDate, DictionaryValue country) {
         this.age = age;
+        this.name = name;
+        this.gender = gender;
+        this.birthDate = birthDate;
+        this.country = country;
     }
-
 }
