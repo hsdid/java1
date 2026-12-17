@@ -11,5 +11,7 @@
     <include file="/changes/pesel-migration.xml"/>
     <include file="/changes/delete-pesel.xml"/>
     <include file="/changes/add-version-column-to-book.xml"/>
+    <include file="/changes/create-dictionary-tables.xml"/>
+<!--    <include file="/changes/dictionary-name-partial-unique.xml"/>-->
 
 </databaseChangeLog>

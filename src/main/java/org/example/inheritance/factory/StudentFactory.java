@@ -44,7 +44,7 @@ public class StudentFactory implements PersonFactory<Student, StudentResponse> {
 
     @Override
     public Student createPersonInternal(Map<String, String> parameters) {
-        DictionaryValue cuntryValue = dictionaryValueRepository.findByDictionaryNameAndValue("COUNTRIES", parameters.get("country"))
+        DictionaryValue cuntryValue = dictionaryValueRepository.findByDictionaryNameAndDictionaryDeletedFalseAndValue("COUNTRIES", parameters.get("country"))
                 .orElseThrow(()-> new IllegalStateException("Missing dictionary value in COUNTRIES"));
         Student student = new Student();
         student.setScholarship(Integer.parseInt(parameters.get("scholarship")));

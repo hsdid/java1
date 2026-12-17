@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.1.xsd">
+
+    <changeSet id="20261210-create-dictionary-sequences" author="mateusz">
+        <sql>
+            create sequence dictionary_id_seq start with 1000 increment by 100
+        </sql>
+        <sql>
+            create sequence dictionar_value_id_seq start with 10000 increment by 100
+        </sql>
+    </changeSet>
+
+    <changeSet id="20261209-create-dictionary-table" author="mateusz">
+        <sql>
+            create table dictionary
+            (
+                deleted boolean      not null,
+                id      integer      not null,
+                name    varchar(255) not null,
+                primary key (id)
+            )
+        </sql>
+    </changeSet>
+
+    <changeSet id="20261209-create-dictionary-value-table" author="mateusz">
+        <sql>
+            create table dictionary_value
+            (
+                dictionary_id integer,
+                id            integer not null,
+                dict_value    varchar(255),
+                primary key (id)
+            )
+        </sql>
+    </changeSet>
+
+    <changeSet id="20261209-add-foreign-key-dictionary-id-to-dictionary-value-table" author="mateusz">
+        <sql>
+            alter table if exists dictionary_value
+                add constraint fk_dictionary_value_dictionary
+                    foreign key (dictionary_id) references dictionary
+        </sql>
+    </changeSet>
+
+</databaseChangeLog>

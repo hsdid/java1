@@ -6,6 +6,9 @@ import jakarta.persistence.Entity;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import org.example.dictionary.model.DictionaryValue;
+
+import java.time.LocalDate;
 
 @Entity
 @DiscriminatorValue("STUDENT")
@@ -18,8 +21,16 @@ public class Student extends Person {
     private String group;
     private int scholarship;
 
-    public Student(String name, int age, String group, int scholarship) {
-        super(name, age);
+    public Student(
+            String name,
+            int age,
+            Gender gender,
+            LocalDate birthDate,
+            DictionaryValue country,
+            String group,
+            int scholarship
+    ) {
+        super(age, name, gender, birthDate, country);
         this.group = group;
         this.scholarship = scholarship;
     }

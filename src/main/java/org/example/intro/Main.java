@@ -1,7 +1,5 @@
 package org.example.intro;
 
-import jakarta.persistence.criteria.CriteriaBuilder;
-
 import java.util.*;
 
 public class Main {
@@ -30,6 +28,10 @@ public class Main {
         List<List<Integer>> result = getListsWithPrimeIntegers(list);
 
         System.out.println(result);
+
+
+
+
     }
 
 //    public static List<List<Integer>> getListsWithPrimeIntegers(List<List<Integer>> list) {
