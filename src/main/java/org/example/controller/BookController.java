@@ -38,6 +38,13 @@ public class BookController {
         return ResponseEntity.ok(bookService.getAllBooks(pageable));
 
     }
+    // dodajmy FindBookQuery dzieki ktoremu bedziemogli podawac dane do filtrowania
+    // rozszerzenie repozytorium o dodatkowy interfejs
+    // stworzenie query boolean builder do trworzenia listy warunkow
+    // /api/v1/books?title=Testowy&price=30
+    // chcemy tez wyszukiwac po autorze, nie po obiekcie tylko po imieniu nazwisku
+//    np jak wpiszemy adam mickiewicz henryk sieknkiwicz to chcemy znalezc  wszystkie ksiazki adamow, mickieiczow henrykow i sienkiewiczow
+
 
 //    @GetMapping
 //    public ResponseEntity<Page<BookResponse>> getBooks(

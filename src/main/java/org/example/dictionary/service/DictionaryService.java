@@ -11,6 +11,8 @@ import org.example.dictionary.model.Dictionary;
 import org.example.dictionary.model.DictionaryValue;
 import org.example.dictionary.repository.DictionaryRepository;
 import org.example.dictionary.repository.DictionaryValueRepository;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -85,9 +87,10 @@ public class DictionaryService {
     }
 
     @Transactional
-    public void softDeleteDictionary(Integer dictionaryId) {
-        dictionaryRepository.deleteDictionaryByIdById(dictionaryId);
-        dictionaryValueRepository.deleteDictionaryValueByDictionaryId(dictionaryId);
+    @CacheEvict(cacheNames = "dictionaries", key = "#id")
+    public void softDeleteDictionary(Integer id) {
+        dictionaryRepository.deleteDictionaryByIdById(id);
+        dictionaryValueRepository.deleteDictionaryValueByDictionaryId(id);
 //        dictionaryRepository.deleteById(dictionaryId);
 //        if (dictionaryId == null) {
 //            throw new IllegalArgumentException("Dictionary does not exist");
@@ -128,6 +131,7 @@ public class DictionaryService {
     }
 
     @Transactional(readOnly = true)
+    @Cacheable(cacheNames = "dictionaries", key = "#id")
     public Dictionary getDictionaryById(int id) {
         return dictionaryRepository.findByIdWithValues(id).orElseThrow();
     }
