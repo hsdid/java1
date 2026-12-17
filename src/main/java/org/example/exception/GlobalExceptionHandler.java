@@ -1,5 +1,7 @@
 package org.example.exception;
 
+import org.example.dictionary.exception.DictionaryWithThatNameAlreadyExists;
+import org.example.dictionary.exception.NotUniqueDictionaryValuesException;
 import org.example.dto.response.ErrorDetail;
 import org.example.dto.response.ErrorResponse;
 import org.springframework.dao.CannotAcquireLockException;
@@ -111,5 +113,44 @@ public class GlobalExceptionHandler {
         return ResponseEntity
                 .status(HttpStatus.CONFLICT)
                 .body(response);
+    }
+
+    @ExceptionHandler(NotUniqueDictionaryValuesException.class)
+    public ResponseEntity<ErrorResponse> handleNotUniqueDictionaryValues(
+            NotUniqueDictionaryValuesException ex
+    ) {
+        ErrorResponse response = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage(),
+                List.of()
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @ExceptionHandler(DictionaryWithThatNameAlreadyExists.class)
+    public ResponseEntity<ErrorResponse> handleDictionaryWithThatNameAlreadyExists(
+            DictionaryWithThatNameAlreadyExists ex
+    ) {
+        ErrorResponse response = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage(),
+                List.of()
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+    }
+
+    @ExceptionHandler(IllegalArgumentException.class)
+    public ResponseEntity<ErrorResponse> handleIllegalArgument(
+            IllegalArgumentException ex
+    ) {
+        ErrorResponse response = new ErrorResponse(
+                HttpStatus.BAD_REQUEST.value(),
+                ex.getMessage(),
+                List.of()
+        );
+
+        return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
     }
 }

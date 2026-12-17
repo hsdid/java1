@@ -9,6 +9,8 @@ import org.example.exception.AuthorNotFoundException;
 import org.example.model.Author;
 import org.example.repository.AuthorRepository;
 import org.example.support.AuthorPageableSortTranslator;
+import org.springframework.cache.annotation.CacheEvict;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -24,23 +26,14 @@ public class AuthorService {
     private final AuthorRepository authorRepository;
     private final AuthorPageableSortTranslator sortTranslator;
 
-
+    @CacheEvict(value = "authors", allEntries = true)
     public AuthorResponse create(CreateAuthorRequest request) {
         Author savedAuthor = authorRepository.save(new Author(request.firstName(), request.lastName(), request.birthYear(), request.deathYear()));
         return AuthorResponse.from(savedAuthor);
     }
 
-    //Metoda nie rzuca wyjatku LazyInitializationException dzieki transakjcji ale jest n + 1
-
-//    @Transactional(readOnly = true)
-//    public List<AuthorResponse> getAll() {
-//        return authorRepository.findAll().stream()
-//                .map(AuthorResponse::from)
-//                .toList();
-//    }
-
-    // metoda zwraca authorow z iloscią ksiązek bez n + 1
     @Transactional(readOnly = true)
+    @Cacheable(value = "authors")
     public Page<AuthorResponse> getAll(Pageable pageable) {
 //        Pageable pageableTranslated = sortTranslator.translate(pageable);
         return authorRepository.findAllWithBooks(pageable);

@@ -51,9 +51,11 @@ public class EmployeeFactory implements PersonFactory<Employee, EmployeeResponse
 
     @Override
     public EmployeeResponse toResponse(Employee employee) {
-        return new EmployeeResponse(employee.getId(),
+        return new EmployeeResponse(
+                employee.getId(),
                 employee.getName(),
                 employee.getAge(),
+                employee.getCountry().getValue(),
                 employee.getPosition(),
                 employee.getSalary());
     }
